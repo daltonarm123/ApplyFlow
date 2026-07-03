@@ -1,0 +1,16 @@
+name: Deploy Preview Containers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f services/api/Dockerfile -t applyflow/api:preview .
+      - name: Build worker image
+        run: docker build -f services/worker/Dockerfile -t applyflow/worker:preview .
+      - name: Build web image
+        run: docker build -f services/web.Dockerfile -t applyflow/web:preview .
